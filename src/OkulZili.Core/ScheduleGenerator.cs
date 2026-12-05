@@ -9,7 +9,7 @@ namespace OkulZili.Core
         public TimeSpan FirstLessonStart { get; set; } = new TimeSpan(8, 30, 0);
         public int LessonMinutes { get; set; } = 40;
         public int BreakMinutes { get; set; } = 10;
-        public int LessonCount { get; set; } = 7;
+        public int LessonCount { get; set; } = 10;
         /// <summary>Öğrenci zili ders başından kaç dk önce çalar.</summary>
         public int StudentLeadMinutes { get; set; } = 2;
         /// <summary>Öğle arası hangi dersten sonra (0 = yok). O dersten sonraki teneffüs yerine geçer.</summary>

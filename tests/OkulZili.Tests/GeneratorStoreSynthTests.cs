@@ -109,7 +109,7 @@ namespace OkulZili.Tests
             Assert.Equal(55, back.Volume); Assert.Equal(7, back.MaxPlaySeconds);
             Assert.True(back.Muted); Assert.False(back.StartWithWindows); Assert.False(back.PreventSleep);
             Assert.Equal(@"C:\a.wav", back.StudentSound);
-            Assert.Equal(21, back.Programs[0].Entries.Count);
+            Assert.Equal(30, back.Programs[0].Entries.Count);
         }
 
         [Fact]

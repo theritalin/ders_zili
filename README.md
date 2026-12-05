@@ -5,7 +5,7 @@ Windows'ta sürekli çalışan, bilgisayar açılınca arka planda (sistem tepsi
 ## Kurulum
 1. `OkulZili.exe` dosyasını kalıcı bir klasöre koyun, örneğin `C:\OkulZili`. (Sonradan taşırsanız bir kez çalıştırın; otomatik başlatma yolu kendini günceller.)
 2. Bir kez çalıştırın. Program ayarlarını `%AppData%\OkulZili` klasörüne yazar ve Windows açılışında kendiliğinden tepside başlayacak şekilde kaydolur (yönetici izni gerekmez).
-3. İlk açılışta örnek bir "Hafta İçi" programı (08:30 başlangıç, 40 dk ders, 10 dk teneffüs, 7 ders) Pazartesi-Cuma günlerine atanır.
+3. İlk açılışta örnek bir "Hafta İçi" programı (08:30 başlangıç, 40 dk ders, 10 dk teneffüs, 10 ders; son ders 16:00-16:40) Pazartesi-Cuma günlerine atanır.
 
 ## Özellikler
 - Sistem tepsisinde çalışır; pencerenin X düğmesi programı kapatmaz, tepsiye gizler. Tepsi simgesine çift tıklayınca pencere açılır.

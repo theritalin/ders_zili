@@ -156,7 +156,7 @@ namespace OkulZili
         readonly DateTimePicker start = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "HH:mm", ShowUpDown = true, Width = 80 };
         readonly NumericUpDown lesson = new NumericUpDown { Minimum = 5, Maximum = 180, Value = 40, Width = 70 };
         readonly NumericUpDown brk = new NumericUpDown { Minimum = 0, Maximum = 120, Value = 10, Width = 70 };
-        readonly NumericUpDown count = new NumericUpDown { Minimum = 1, Maximum = 20, Value = 7, Width = 70 };
+        readonly NumericUpDown count = new NumericUpDown { Minimum = 1, Maximum = 20, Value = 10, Width = 70 };
         readonly NumericUpDown lead = new NumericUpDown { Minimum = 0, Maximum = 30, Value = 2, Width = 70 };
         readonly CheckBox lunch = new CheckBox { Text = "Öğle arası var", AutoSize = true };
         readonly NumericUpDown lunchAfter = new NumericUpDown { Minimum = 1, Maximum = 20, Value = 4, Width = 70 };

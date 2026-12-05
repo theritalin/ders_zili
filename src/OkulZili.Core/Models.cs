@@ -165,7 +165,7 @@ namespace OkulZili.Core
                 FirstLessonStart = new TimeSpan(8, 30, 0),
                 LessonMinutes = 40,
                 BreakMinutes = 10,
-                LessonCount = 7
+                LessonCount = 10
             });
             var weekend = new DayProgram { Name = "Hafta Sonu" };
             cfg.Programs.Add(weekday);
