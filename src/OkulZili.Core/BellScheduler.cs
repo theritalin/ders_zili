@@ -49,6 +49,15 @@ namespace OkulZili.Core
                         .Select(x => x.kv.Value).ToList();
         }
 
+        /// <summary>Saat geri adımı bu süreden küçükse (NTP ayarı) son kontrol zamanı geri çekilmez.</summary>
+        public static readonly TimeSpan SmallBackStep = TimeSpan.FromMinutes(2);
+
+        /// <summary>Sonraki "son kontrol" zamanı: küçük geri adımda eskisi korunur (aynı zil iki kez çalmasın), diğer durumda now.</summary>
+        public static DateTime NextLastCheck(DateTime last, DateTime now)
+        {
+            return (now < last && last - now <= SmallBackStep) ? last : now;
+        }
+
         /// <summary>Şimdiden sonraki ilk zil (en çok 7 gün ileri). Susturma dikkate alınmaz.</summary>
         public static NextBellInfo NextBell(BellConfig cfg, DateTime now)
         {
