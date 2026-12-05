@@ -185,15 +185,31 @@ namespace OkulZili
             lastAutoStartError = err;
         }
 
+        DateTime lastTickWarn = DateTime.MinValue;
+
         void OnTimer(object sender, EventArgs e)
+        {
+            try { OnTimerCore(); }
+            catch (Exception ex)
+            {
+                // Her 500 ms hata kutusu açılmasın: günlüğe yaz, kullanıcıya en çok 10 dakikada bir balonla bildir.
+                Journal.Write("Hata", "-", "Zamanlayıcı hatası: " + ex.ToString().Replace("\r", " ").Replace("\n", " "));
+                if (DateTime.Now - lastTickWarn > TimeSpan.FromMinutes(10))
+                {
+                    lastTickWarn = DateTime.Now;
+                    Notify("Okul Zili", "Beklenmeyen bir hata oluştu: " + ex.Message + "\nAyrıntı günlükte. Ziller çalmayabilir; sorun sürerse programı yeniden başlatın.", ToolTipIcon.Error);
+                }
+            }
+        }
+
+        void OnTimerCore()
         {
             var now = DateTime.Now;
             if (showRequested) { showRequested = false; ShowMain(); }
             Audio.Poll();
-            if (now < last) last = now;   // sistem saati geri alındı
             IList<BellEntry> due;
             try { due = BellScheduler.GetDueBells(Config, last, now); }
-            finally { last = now; }
+            finally { last = BellScheduler.NextLastCheck(last, now); }
             if (due.Count > 0) RingDue(due);
             if (Journal.LastError != null && !logWarned)
             {

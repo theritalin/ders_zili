@@ -204,3 +204,43 @@ namespace OkulZili.Tests
         }
     }
 }
+
+namespace OkulZili.Tests
+{
+    public class LastCheckTests
+    {
+        [Fact]
+        public void KucukGeriAdimdaSonKontrolKorunur()
+        {
+            var last = new DateTime(2025, 1, 6, 9, 0, 1);
+            Assert.Equal(last, BellScheduler.NextLastCheck(last, last.AddSeconds(-3)));
+            Assert.Equal(last, BellScheduler.NextLastCheck(last, last.AddMinutes(-2)));
+        }
+
+        [Fact]
+        public void BuyukGeriAdimdaVeNormalIlerlemedeNowAlinir()
+        {
+            var last = new DateTime(2025, 1, 6, 9, 0, 1);
+            var back = last.AddMinutes(-30);
+            Assert.Equal(back, BellScheduler.NextLastCheck(last, back));
+            Assert.Equal(last.AddSeconds(1), BellScheduler.NextLastCheck(last, last.AddSeconds(1)));
+        }
+
+        [Fact]
+        public void NtpGeriAdimiAyniZiliIkinciKezCaldirmaz()
+        {
+            var cfg = BellConfig.CreateDefault();
+            cfg.Programs[0].Entries.Clear();
+            cfg.Programs[0].Entries.Add(new BellEntry(new TimeSpan(9, 0, 0), BellType.Ogretmen, "x"));
+            var day = new DateTime(2025, 1, 6);
+            var last = day.AddHours(8).AddMinutes(59).AddSeconds(59);
+            var t1 = day.AddHours(9).AddSeconds(1);
+            Assert.Single(BellScheduler.GetDueBells(cfg, last, t1));
+            last = BellScheduler.NextLastCheck(last, t1);
+            var t2 = t1.AddSeconds(-4);
+            Assert.Empty(BellScheduler.GetDueBells(cfg, last, t2));
+            last = BellScheduler.NextLastCheck(last, t2);
+            Assert.Empty(BellScheduler.GetDueBells(cfg, last, t1.AddSeconds(1)));
+        }
+    }
+}

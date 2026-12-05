@@ -150,15 +150,16 @@ namespace OkulZili
         {
             var tf = list.Font;
             if (boldFont == null) boldFont = new Font(tf, FontStyle.Bold);
+            bool holiday = BellScheduler.IsHoliday(app.Config, now);
             foreach (ListViewItem it in list.Items)
             {
                 var e = (BellEntry)it.Tag;
                 var t = now.Date + e.Time;
-                bool isNext = nextTime != DateTime.MinValue && t == nextTime;
-                string status = !e.Enabled ? "kapalı" : t <= now ? "geçti" : isNext ? "sıradaki" : "";
-                if (app.Config.Muted && e.Enabled && t > now) status = status == "" ? "susturulmuş" : status + " (susturulmuş)";
+                bool isNext = !holiday && nextTime != DateTime.MinValue && t == nextTime;
+                string status = holiday ? "Tatil" : !e.Enabled ? "kapalı" : t <= now ? "geçti" : isNext ? "sıradaki" : "";
+                if (!holiday && app.Config.Muted && e.Enabled && t > now) status = status == "" ? "susturulmuş" : status + " (susturulmuş)";
                 it.SubItems[3].Text = status;
-                it.ForeColor = !e.Enabled || t <= now ? Color.Gray : SystemColors.ControlText;
+                it.ForeColor = holiday || !e.Enabled || t <= now ? Color.Gray : SystemColors.ControlText;
                 it.BackColor = isNext ? Color.FromArgb(255, 241, 170) : list.BackColor;
                 it.Font = isNext ? boldFont : tf;
             }
