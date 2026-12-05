@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B6D9B64C-F7E8-4DDB-A5E8-96068C3D599C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OkulZili.Core", "src\OkulZili.Core\OkulZili.Core.csproj", "{DD5059E8-9B42-4427-8311-113454F9B812}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9CC06DAC-B9EB-4C8F-B7BE-5662C7DCC529}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OkulZili.Tests", "tests\OkulZili.Tests\OkulZili.Tests.csproj", "{717D1974-3775-4DE3-BB8C-B9EAFC414E84}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DD5059E8-9B42-4427-8311-113454F9B812}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD5059E8-9B42-4427-8311-113454F9B812}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD5059E8-9B42-4427-8311-113454F9B812}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD5059E8-9B42-4427-8311-113454F9B812}.Release|Any CPU.Build.0 = Release|Any CPU
+		{717D1974-3775-4DE3-BB8C-B9EAFC414E84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{717D1974-3775-4DE3-BB8C-B9EAFC414E84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{717D1974-3775-4DE3-BB8C-B9EAFC414E84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{717D1974-3775-4DE3-BB8C-B9EAFC414E84}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DD5059E8-9B42-4427-8311-113454F9B812} = {B6D9B64C-F7E8-4DDB-A5E8-96068C3D599C}
+		{717D1974-3775-4DE3-BB8C-B9EAFC414E84} = {9CC06DAC-B9EB-4C8F-B7BE-5662C7DCC529}
+	EndGlobalSection
+EndGlobal
