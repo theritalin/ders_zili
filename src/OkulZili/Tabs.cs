@@ -307,7 +307,22 @@ namespace OkulZili
                 if (d.ShowDialog(FindForm()) == DialogResult.OK)
                 {
                     int i = p.Entries.IndexOf(e);
-                    p.Entries[i] = d.Result; p.SortEntries(); app.Commit();
+                    var oldTime = e.Time;
+                    p.Entries[i] = d.Result;
+                    var delta = d.Result.Time - oldTime;
+                    int n = delta == TimeSpan.Zero ? 0 : ScheduleShift.CountAfter(p.Entries, d.Result, oldTime);
+                    if (n > 0)
+                    {
+                        int mins = (int)Math.Abs(delta.TotalMinutes);
+                        string dir = delta > TimeSpan.Zero ? "ileri" : "geri";
+                        var ask = MessageBox.Show(FindForm(),
+                            "Zilin saati " + Tr.Hm(oldTime) + " → " + Tr.Hm(d.Result.Time) + " (" + mins + " dakika " + dir + ") alındı.\n\nBundan sonraki " + n + " zil de " + mins + " dakika " + dir + " alınsın mı?\n\nEvet: sonraki tüm ziller kaydırılır.\nHayır: yalnız bu zil değişir, diğer ziller aynı kalır.",
+                            "Sonraki ziller", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                        if (ask == DialogResult.Yes && ScheduleShift.ShiftLater(p.Entries, d.Result, oldTime, delta) < 0)
+                            MessageBox.Show(FindForm(), "Sonraki ziller kaydırılınca bazıları gün sınırının (00:00-23:59) dışına çıkacağı için hiçbiri kaydırılmadı.\nYalnız düzenlediğiniz zil değişti.",
+                                "Kaydırılamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    p.SortEntries(); app.Commit();
                     SelectEntry(d.Result);
                 }
         }
