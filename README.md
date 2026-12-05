@@ -13,6 +13,7 @@ Windows'ta sürekli çalışan, bilgisayar açılınca arka planda (sistem tepsi
 - Sekmeler: **Bugün** (saat, sıradaki zil ve geri sayım, bugünün listesi), **Programlar**, **Haftalık Plan**, **Ayarlar**.
 - Her zil için üç tür vardır: Öğrenci zili (ders başından önce), Öğretmen zili (ders başı), Çıkış zili (ders sonu).
 - "Ders Programı Oluştur..." ile başlangıç saati, ders/teneffüs süresi, ders sayısı ve isteğe bağlı öğle arasından tüm ziller otomatik üretilir.
+- Bir zilin saatini değiştirince sonraki zillerin de kaydırılması için onay sorulur (ör. bir teneffüsü uzatmak için).
 - Bilgisayar uykuya geçmesin diye (ayarlardan kapatılabilir) sistem uyku engellenir; ekran yine kapanabilir.
 - Her çalan zil `%AppData%\OkulZili\gunluk.txt` dosyasına yazılır (tarih saat, tür, açıklama, sonuç).
 - `OkulZili.exe --tray` pencere açmadan tepside başlatır (otomatik başlatmada bu kullanılır). Program zaten çalışıyorsa ikinci kez açmak var olan pencereyi öne getirir.
