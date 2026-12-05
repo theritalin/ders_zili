@@ -199,7 +199,7 @@ namespace OkulZili.Tests
             Assert.Equal("Hafta İçi", BellScheduler.GetProgramFor(cfg, DayOfWeek.Friday).Name);
             Assert.Null(BellScheduler.GetProgramFor(cfg, DayOfWeek.Saturday));
             Assert.Null(BellScheduler.GetProgramFor(cfg, DayOfWeek.Sunday));
-            Assert.Equal(21, cfg.Programs[0].Entries.Count);
+            Assert.Equal(30, cfg.Programs[0].Entries.Count);
             Assert.Empty(cfg.Programs[1].Entries);
         }
     }
